@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  text-align:center;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* Confetti canvas */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* Content */
+.container{
+  position:relative;
+  z-index:1;
+  padding:20px;
+}
+
+h1{
+  font-size:2.2rem;
+  margin:20px 0;
+}
+
+#typewriter{
+  font-size:1.2rem;
+  margin:15px auto;
+  max-width:600px;
+}
+
+/* Countdown */
+.countdown{
+  font-size:1.4rem;
+  margin:20px 0;
+}
+
+/* Cake */
+.cake{
+  font-size:120px;
+  cursor:pointer;
+  margin:20px 0;
+  transition: transform 0.3s;
+}
+
+.cake:active{
+  transform:scale(0.9);
+}
+
+.hidden{
+  display:none;
+}
+
+/* Images */
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:12px;
+}
+
+/* Button */
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+  <h1>🎉 Happy Birthday KASHMITA🎂🦋💕 🎉</h1>
+
+  <!-- Typewriter -->
+  <div id="typewriter"></div>
+
+  <!-- Countdown -->
+  <div class="countdown" id="countdown"></div>
+
+  <!-- Cake -->
+  <div class="cake" id="cake">🎂</div>
+  <p id="cakeText" class="hidden">🎉 Cake Cut Successfully! 🎉</p>
+
+  <!-- Images -->
+  <div class="gallery">
+    <img src="image1.jpg">
+    <img src="image2.jpg">
+    <img src="image3.jpg">
+  </div>
+
+  <!-- Music -->
+  <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="playMusic()">▶ Play Music</button>
+</div>
+
+<script>
+/* ================= Confetti ================= */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+for(let i=0;i<150;i++){
+  confetti.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*6+2,
+    d:Math.random()*canvas.height,
+    color:`hsl(${Math.random()*360},100%,50%)`,
+    tilt:Math.random()*10
+  });
+}
+
+function drawConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confetti.forEach(c=>{
+    ctx.beginPath();
+    ctx.fillStyle=c.color;
+    ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+    ctx.fill();
+    c.y+=2;
+    if(c.y>canvas.height) c.y=0;
+  });
+}
+setInterval(drawConfetti,20);
+
+/* ================= Typewriter ================= */
+const text="You are not just a year older, you’re a year more amazing. I’m so lucky to have you ❤️";
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("typewriter").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,60);
+  }
+}
+type();
+
+/* ================= Countdown ================= */
+// CHANGE DATE HERE 👇
+const birthday = new Date("2026-02-03 00:00:00").getTime();
+
+setInterval(()=>{
+  const now = new Date().getTime();
+  const diff = birthday - now;
+
+  if(diff<=0){
+    document.getElementById("countdown").innerHTML="🎉 It’s Her Birthday! 🎉";
+    return;
+  }
+
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m=Math.floor((diff%(1000*60*60))/(1000*60));
+  const s=Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML=
+    `⏳ ${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+/* ================= Cake Cut ================= */
+document.getElementById("cake").onclick=()=>{
+  document.getElementById("cakeText").classList.remove("hidden");
+};
+
+/* ================= Music ================= */
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
